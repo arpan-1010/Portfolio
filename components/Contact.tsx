@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -223,6 +223,12 @@ export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [len, setLen] = useState(0);
+
+  const year = useSyncExternalStore(
+    () => () => {},
+    () => new Date().getFullYear(),
+    () => 2026,
+  );
 
   useGSAP(
     () => {
@@ -648,7 +654,7 @@ export default function Contact() {
       </div>
 
       <footer className="c-foot relative z-10 flex flex-wrap items-center justify-between gap-4 px-5 py-4 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45 md:px-10">
-        <span>© {new Date().getFullYear()} Arpan Mondal</span>
+        <span>© {year} Arpan Mondal</span>
         <button onClick={toTop} className="transition hover:text-white">
           Back to top ↑
         </button>

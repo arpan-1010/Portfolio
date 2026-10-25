@@ -1,5 +1,3 @@
-export const instant = false;
-
 import Loader from "@/components/Loader";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -7,12 +5,10 @@ import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Research from "@/components/Research";
 import Contact from "@/components/Contact";
-import { Suspense } from "react";
 
 export default function Page() {
   return (
     <>
-    <Suspense fallback={null}>
       <Loader />
       <main>
         <Hero />
@@ -26,7 +22,6 @@ export default function Page() {
         <Research />
         <Contact />
       </main>
-      </Suspense>
     </>
   );
 }
