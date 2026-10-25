@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #ecebe7;
+  --ink: #0b0b0b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --font-display: var(--font-outfit);
+  --font-sans: var(--font-inter);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.blob-a {
+  width: 45vw;
+  height: 45vw;
+  left: 8%;
+  top: 10%;
+  background: rgba(45, 212, 191, 0.35);
+  animation: drift-a 18s ease-in-out infinite alternate;
+}
+
+.blob-b {
+  width: 40vw;
+  height: 40vw;
+  right: 6%;
+  top: 25%;
+  background: rgba(251, 191, 36, 0.35);
+  animation: drift-b 22s ease-in-out infinite alternate;
+}
+
+.blob-c {
+  width: 30vw;
+  height: 30vw;
+  left: 38%;
+  bottom: -5%;
+  background: rgba(129, 140, 248, 0.25);
+  animation: drift-c 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift-a { to { transform: translate(18vw, 10vh) scale(1.15); } }
+@keyframes drift-b { to { transform: translate(-16vw, 12vh) scale(0.9); } }
+@keyframes drift-c { to { transform: translate(-12vw, -14vh) scale(1.2); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 767px) {
+  .blob-a { width: 85vw; height: 85vw; left: -15%; }
+  .blob-b { width: 80vw; height: 80vw; right: -20%; }
+  .blob-c { width: 70vw; height: 70vw; left: 15%; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.fade-up { animation: fade-up 0.45s ease-out both; }
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.c-input:-webkit-autofill,
+.c-input:-webkit-autofill:hover,
+.c-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  caret-color: #ffffff;
+  -webkit-box-shadow: 0 0 0 1000px #1c1b3d inset;
+  transition: background-color 9999s ease-in-out 0s;
 }
