@@ -44,8 +44,8 @@ const journey = [
     tag: "Building",
     title: "AI/ML",
     place: "Personal projects",
-    text: "A trace-to-regression-test flywheel with calibrated judges",
-    milestone: "Traceforge building",
+    text: "An autonomous cloud coding agent",
+    milestone: "Foundrix building",
   },
 ];
 

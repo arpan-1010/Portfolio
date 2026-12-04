@@ -60,7 +60,7 @@ const research: Item[] = [
   },
   {
     stage: "Thesis",
-    status: "Ongoing",
+    status: "Completed",
     title: "Transformer Architectures & Efficient Attention Mechanisms",
     summary: "Training the Linformer model fro scratch using actual paper's data and comparing our result against the published numbers",
     tags: ["Transformer", "BookCorpus", "Pytorch"],
@@ -72,7 +72,8 @@ const research: Item[] = [
     ],
     midsem:
       "https://docs.google.com/presentation/d/16NpBB4WNhC79iwGtFZ7R1MEnZK5mO192/edit?usp=sharing&ouid=103164680068459629447&rtpof=true&sd=true",
-    //endsem: "",
+    endsem: 
+      "https://docs.google.com/presentation/d/1XzGMG0vHZxNnnCIuVXVdAXlWeJxaVMEa/edit?usp=sharing&ouid=103164680068459629447&rtpof=true&sd=true",
   },
 ];
 
