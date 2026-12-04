@@ -6,7 +6,7 @@ import Link from "next/link";
 
 const GITHUB_URL = "https://github.com/arpan-1010";
 const RESUME_URL =
-  "https://drive.google.com/file/d/1Uoi-Hgq90Abcx3alHUgoFE3kUodnlVOc/view?usp=sharing";
+  "https://drive.google.com/file/d/1sPl9340_vroCeSGzZgHYgdmUkN9IxWNU/view?usp=sharing";
 
 const links = [
   "Home",
